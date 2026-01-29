@@ -1,0 +1,47 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Issue {
+  id            String    @id @default(cuid())
+  title         String
+  description   String?
+  status        String    // To Do, In Progress, Done
+  priority      Int       // 1–4 scale
+  estimateHours Float?
+  dueDate       DateTime?
+  epicId        String?
+  projectId     String?
+  assigneeId    String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  title       String
+  description String?
+  status      String    // Active, On Hold, Completed
+  startDate   DateTime?
+  endDate     DateTime?
+  budget      Float?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Habit {
+  id          String   @id @default(cuid())
+  title       String
+  frequency   String   // Daily, Weekly
+  targetCount Int
+  streak      Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
